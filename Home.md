@@ -3,9 +3,9 @@ Monitask is a server performance monitoring tool designed to be a lightweight, s
 
 The main difference is that Monitask graphs are generated on the client, liberating the server resources for more useful tasks, like handling your database or serving web pages. This also limits the volume of additional software to install effectively reducing the requirements to PHP with standard mbstring extension.
 
-After cloning Monitask into a folder of your choice, just create a datafile and you are ready to start collecting your metrics. The datafile is a regular CSV file so you'll be able to check it at any moment.
+After cloning Monitask into a folder of your choice, just create a datafile and you are ready to start collecting your metrics. The datafile is a regular CSV file so you'll be able to have a look at it at any moment.
 
-To display information from the datafile run Monitask with the --template argument. This will output an HTML file which you may save to a web-accessible folder.
+To display information from the datafile run Monitask with the --template argument. This will output an HTML file which you may save to a web-accessible folder. This needs to be done only once, si
 
 An HTML template file is created in a folder, then the static json files will be regenerated in the same folder
 
