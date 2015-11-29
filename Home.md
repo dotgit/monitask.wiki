@@ -1,5 +1,5 @@
 # Monitask documentation
-Monitask is a server performance monitoring tool designed to be a lightweight, simple and flexible alternative.
+Monitask is a server performance monitoring software inspired by RRD and Munin tools but designed to be a lightweight, simpler and more flexible alternative.
 
 The main difference is that Monitask graphs are generated on the client, liberating the server resources for more useful tasks, like handling your database or serving web pages. This also limits the volume of additional software to install effectively reducing the requirements to PHP with standard mbstring extension.
 
