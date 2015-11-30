@@ -55,7 +55,7 @@ Check the `[export]` section of config file and `export_dir` directive. It conta
 Default export folder is `/home/www/monitask`. You may change the directive to point to existing folder or create a new export folder:
 
 ```
-sudo mkdir /home/www/monitask
+$ sudo mkdir /home/www/monitask
 ```
 
 If creating a new folder, be sure to modify your web server configuration accordingly.
