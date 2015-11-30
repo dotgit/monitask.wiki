@@ -60,4 +60,16 @@ $ sudo mkdir /home/www/monitask
 
 If creating a new folder, be sure to modify your web server configuration accordingly.
 
+The template HTML file will contain the list and placeholders for all graphs. This file will be served from your web folder. To generate it, run the following command:
+
+```
+$ monitask/run-monitask.php --template > /home/www/monitask/index.html
+```
+
+or, if the web folder is configured with specific permissions:
+
+```
+$ sudo sh -c 'monitask/run-monitask.php --template > /home/www/monitask/index.html'
+```
+
 [config files]: Config_files
