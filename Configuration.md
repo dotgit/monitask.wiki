@@ -16,7 +16,7 @@ Config files are used for the following purposes:
 - define blocks of graphs and
 - describe characteristics of each graph, including displayed metrics.
 
-Each config file consists of global settings and sections with local settings. Each setting is of form `name = value`, where `name` may contain `[]` notation to indicate arrays and `value` may contain references to environment variables and a special `DIR` constant, containing the program folder.
+Each config file consists of global settings and sections with local settings. Each setting is of form `name = value`, where `name` may contain `[]` notation to indicate arrays and `value` may contain references to environment variables and a special `DIR` constant, containing the program folder. `value` may even be split on multiple lines if it is wrapped by double quote (`"`) characters.
 
 Sections are started with `[section name]` line. Settings on lines following `[section name]` line only apply to `section name` section.
 
@@ -72,6 +72,51 @@ JSON representation of `include` section:
 ```
 
 As you may see, `DIR` const was replaced automatically by Monitask program folder, which in this example was `/home/username/monitask`.
+
+And here is another example, one of the included files, `mail.ini`:
+
+```
+block = "Mail"
+
+[commands]
+mail.stats = "mailstats -P\
+ | awk '/T/ {\
+    print \"M_snt\", $2;\
+    print \"M_rcv\", $4;\
+    print \"M_rj\", $6;\
+    print \"M_dsc\", $7;\
+  }'"
+
+[mail_stats]
+class = "AreaChart"
+title = "Sendmail traffic"
+options[vAxis.title] = "messages"
+M_rcv[title] = "received"
+M_rcv[type] = increment
+M_snt[title] = "sent"
+M_snt[type] = increment
+M_snt[eval] = "-M_snt"
+M_rj[title] = "rejected"
+M_rj[type] = increment
+M_dsc[title] = "discarded"
+M_dsc[type] = increment
+```
+
+Here are defined:
+
+- `block` global setting,
+- `commands` section with `mail.stats` entry,
+- `mail_stats` section with `class`, `title`, `options`, `M_rcv`, `M_snt`, `M_rj` and `M_dsc` entries.
+
+The rules for processing the directives in config file are the as follows:
+
+- if main config file is not specified on command line, the default `ini/monitask.ini` file is processed as main;
+- `period` global setting and `datastore` and `export` sections are read from the main config file (one from the command line or default `monitask.ini` file). They may not appear in included files;
+- `include` and `block` global setting, `commands` and other sections may appear in any config file;
+- `include` list is processed after all other settings are registered;
+- instructions from any included file may overwrite previously defined settings;
+
+See [Settings reference][] for detailed description of each setting.
 
 See also:
 - [http://wikipedia.org/wiki/INI_file](http://wikipedia.org/wiki/INI_file)
