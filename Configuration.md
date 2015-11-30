@@ -13,14 +13,15 @@ To configure
 For the collection process to start every 5 minutes, add the following line to your `/etc/crontab` file:
 
 ```
-*/5 * * * * root /MONITASK/run-monitask.php --collect
+*/5 * * * * root /DIR/run-monitask.php --collect && /DIR/run-monitask.php --export
 ```
 
-Change the `MONITASK` to the program folder. This way the collection process will be launched on 0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55 minute of each hour.
+Change the `DIR` to the program folder. This way the collection process will be launched on 0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55 minute of each hour.
 
 The export process will regenerate the JSON files with new data. It must be run after the metrics are collected with the following line in `/etc/crontab`:
 
 ```
-1,5,11,16,21,26,31,36,41,46,51,56 * * * * root /MONITASK/run-monitask.php --export
+1,5,11,16,21,26,31,36,41,46,51,56 * * * * root /DIR/run-monitask.php --export
 ```
 
+Another way to launch 
