@@ -77,7 +77,16 @@ See also:
 - [http://wikipedia.org/wiki/INI_file](http://wikipedia.org/wiki/INI_file)
 - [http://php.net/function.parse-ini-file.php](http://php.net/function.parse-ini-file.php)
 
-## Programming tasks
+## Programming crontab tasks
+
+Before configuring the `/etc/crontab` file you must assure that the commands run smoothly without errors. Please run the following from your shell:
+
+```
+$ sudo /PF/run-monitask.php --collect
+$ sudo /PF/run-monitask.php --export
+```
+
+Replace the two appearances of `/PF/` by Monitask program folder.
 
 For the collection process to start every 5 minutes and be followed by metrics export, add the following line to your `/etc/crontab` file:
 
@@ -85,6 +94,6 @@ For the collection process to start every 5 minutes and be followed by metrics e
 */5 * * * * root /PF/run-monitask.php --collect && /PF/run-monitask.php --export
 ```
 
-Replace the two appearances of `/PF/` by Monitask program folder. This way the collection end export process will be launched on 0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55 minute of each hour.
+Replace the two appearances of `/PF/` by Monitask program folder. This way the collection and export processes will be launched on 5-minute interval under root user account. All errors during execution of cron scripts are sent to the corresponding mail account.
 
 The export process will regenerate all the JSON files requested by template file with the new data.
