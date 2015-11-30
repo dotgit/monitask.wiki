@@ -6,22 +6,85 @@ All the configuration is done with two mechanisms:
 
 ## Configuring with INI files
 
-To configure 
+Config files are used for the following purposes:
+
+- define which plugin to use for datastore (default is `csv`),
+- define which plugin to use for data export (default is `gcharts`),
+- define periods for data collection (default is 4 periods)
+- include other config files,
+- define commands that will return system metrics,
+- define blocks of graphs and
+- describe characteristics of each graph, including displayed metrics.
+
+Each config file consists of global settings and sections with local settings. Each setting is of form `name = value`, where `name` may contain `[]` notation to indicate arrays and `value` may contain references to environment variables and a special `DIR` constant, containing the program folder.
+
+Sections are started with `[section name]` line. Settings on lines following `[section name]` line only apply to `section name` section.
+
+Global settings precede the first section of each config file. After the first section declaration there is no way to declare any global setting.
+
+For example, consider the following .INI file:
+
+```
+period['by day'] = "-2 days"
+period['by week'] = "-9 days"
+period['by month'] = "-45 days"
+period['by year'] = "-450 days"
+
+include[] = DIR"/ini/system.ini"
+include[] = DIR"/ini/network.ini"
+include[] = DIR"/ini/disk.ini"
+include[] = DIR"/ini/mail.ini"
+include[] = DIR"/ini/mysql.ini"
+
+[datastore]
+type = csv
+filename = "/var/db/monitask.csv"
+ajax_method = "POST"
+start_time = "2015-11-18"
+bins = 100
+
+[export]
+type = gcharts
+export_dir = /home/www/monitask
+```
+
+This config file declares 2 global settings, `period` and `include` arrays, a `datastore` section with `type`, `filename`, `ajax_method`, `start_time` and `bins` settings and an `export` section with `type` and `export_dir` settings.
+
+JSON representation of `period` section:
+```
+{
+  "by day":"-2 days",
+  "by week":"-9 days",
+  "by month":"-45 days",
+  "by year":"-450 days"
+}
+```
+
+JSON representation of `include` section:
+```
+[
+  "/home/username/monitask/system.ini",
+  "/home/username/monitask/network.ini",
+  "/home/username/monitask/disk.ini",
+  "/home/username/monitask/mail.ini",
+  "/home/username/monitask/mysql.ini"
+]
+```
+
+As you may see, `DIR` const was replaced automatically by Monitask program folder, which in this example was `/home/username/monitask`.
+
+See also:
+- [http://wikipedia.org/wiki/INI_file](http://wikipedia.org/wiki/INI_file)
+- [http://php.net/function.parse-ini-file.php](http://php.net/function.parse-ini-file.php)
 
 ## Programming tasks
 
-For the collection process to start every 5 minutes, add the following line to your `/etc/crontab` file:
+For the collection process to start every 5 minutes and be followed by metrics export, add the following line to your `/etc/crontab` file:
 
 ```
-*/5 * * * * root /DIR/run-monitask.php --collect && /DIR/run-monitask.php --export
+*/5 * * * * root /PF/run-monitask.php --collect && /PF/run-monitask.php --export
 ```
 
-Change the `DIR` to the program folder. This way the collection process will be launched on 0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55 minute of each hour.
+Replace the two appearances of `/PF/` by Monitask program folder. This way the collection end export process will be launched on 0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55 minute of each hour.
 
-The export process will regenerate the JSON files with new data. It must be run after the metrics are collected with the following line in `/etc/crontab`:
-
-```
-1,5,11,16,21,26,31,36,41,46,51,56 * * * * root /DIR/run-monitask.php --export
-```
-
-Another way to launch 
+The export process will regenerate all the JSON files requested by template file with the new data.
