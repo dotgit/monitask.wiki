@@ -72,4 +72,4 @@ or, if the web folder is configured with specific permissions:
 $ sudo sh -c 'monitask/run-monitask.php --template > /home/www/monitask/index.html'
 ```
 
-[config files]: Config_files
+[config files]: Configuration#configuring-with-ini-files
