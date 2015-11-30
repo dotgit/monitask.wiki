@@ -6,7 +6,7 @@ The main difference is that all the presentation tasks are performed on the clie
 
 ## Quick howto
 
-After cloning Monitask into a folder of your choice, just create a datafile (run Monitask with the `--datafile` argument) and you are ready to start collecting your metrics. The datafile is a regular CSV file so you'll be able to have a look at it at any moment. See [Installation] for detailed instructions.
+After cloning Monitask into a folder of your choice, just create a datafile (run Monitask with the `--datastore` argument) and you are ready to start collecting your metrics. The datafile is a regular CSV file so you'll be able to have a look at it at any moment. See [Installation] for detailed instructions.
 
 To display information from the datafile run Monitask with the `--template` argument. This will output an HTML file which you may save to a web-accessible folder. This needs to be done only once, since all the subsequent exports will only generate JSON files needed to display graphs and statistics.
 
