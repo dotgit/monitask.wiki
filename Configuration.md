@@ -116,7 +116,7 @@ The rules for processing the directives in config file are the as follows:
 - `include` list is processed after all other settings are registered;
 - instructions from any included file may overwrite previously defined settings;
 
-See [Settings reference][] for detailed description of each setting.
+See [Settings reference] for detailed description of each setting.
 
 See also:
 - [http://wikipedia.org/wiki/INI_file](http://wikipedia.org/wiki/INI_file)
@@ -143,4 +143,4 @@ Replace the two appearances of `/PF/` by Monitask program folder. This way the c
 
 The export process will regenerate all the JSON files requested by template file with the new data.
 
-[Settings reference]:
+[Settings reference]: Settings
