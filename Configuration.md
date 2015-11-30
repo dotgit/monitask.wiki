@@ -142,3 +142,5 @@ For the collection process to start every 5 minutes and be followed by metrics e
 Replace the two appearances of `/PF/` by Monitask program folder. This way the collection and export processes will be launched on 5-minute interval under root user account. All errors during execution of cron scripts are sent to the corresponding mail account.
 
 The export process will regenerate all the JSON files requested by template file with the new data.
+
+[Settings reference]:
