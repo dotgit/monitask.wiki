@@ -4,19 +4,19 @@
 
 Monitask is written in PHP and may be run on any *NIX - like OS. Al the code below is provided for FreeBSD.
 
-If you do not have PHP with mbstring installed, run the following code (PHP 5.6 is currently the latest version):
+If you do not have PHP with json and mbstring extensions installed, run the following code (PHP 5.6 is currently the latest version):
 
 ```
-$ sudo pkg install php56 php56-mbstring
+$ sudo pkg install php56 php56-json php56-mbstring
 ```
 
-If PHP is already installed, check for the `mbstring` module:
+If PHP is already installed, check for the `json` and `mbstring` modules:
 
 ```
 $ php -m
 ```
 
-If `mbstring` does not appear as installed extension, install it (`php56-*` part below corresponds to php version currently installed on your server):
+If the modules do not appear as installed extensions, install them (`php56-*` part below corresponds to php version currently installed on your server):
 
 ```
 $ sudo pkg install php56-mbstring
