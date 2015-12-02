@@ -45,7 +45,7 @@ bins = 100
 
 [export]
 type = gcharts
-export_dir = /home/www/monitask
+export_dir = "/home/www/monitask"
 ```
 
 This config file declares 2 global settings, `period` and `include` arrays, a `datastore` section with `type`, `filename`, `ajax_method`, `start_time` and `bins` settings and an `export` section with `type` and `export_dir` settings.
