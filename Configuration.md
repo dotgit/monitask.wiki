@@ -4,6 +4,21 @@ All the configuration is done with two mechanisms:
 - describing how to obtain, store and export system metrics via configuration files and
 - programming the collection and export tasks via corresponding system tools (`/etc/crontab` file).
 
+## Shortcut version
+
+After installation consider modifying the following settings in your `monitask.ini` file:
+
+```
+[datastore]
+...
+start_time = "2015-11-18" ; <-- set to current date
+...
+
+[export]
+...
+export_dir = "/home/www/monitask" ; <-- set to your web folder
+```
+
 ## Configuring with INI files
 
 Config files are used for the following purposes:
