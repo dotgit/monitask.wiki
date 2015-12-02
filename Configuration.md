@@ -63,11 +63,11 @@ JSON representation of `period` section:
 JSON representation of `include` section:
 ```
 [
-  "/home/username/monitask/system.ini",
-  "/home/username/monitask/network.ini",
-  "/home/username/monitask/disk.ini",
-  "/home/username/monitask/mail.ini",
-  "/home/username/monitask/mysql.ini"
+  "/home/username/monitask/ini/system.ini",
+  "/home/username/monitask/ini/network.ini",
+  "/home/username/monitask/ini/disk.ini",
+  "/home/username/monitask/ini/mail.ini",
+  "/home/username/monitask/ini/mysql.ini"
 ]
 ```
 
