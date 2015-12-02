@@ -32,4 +32,4 @@
 
 ### `commands` section
 
-### `items` sections
+### graph items sections
