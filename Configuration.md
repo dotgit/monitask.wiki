@@ -31,7 +31,7 @@ Config files are used for the following purposes:
 - define blocks of graphs and
 - describe characteristics of each graph, including displayed metrics.
 
-Each config file consists of global settings and sections with local settings. Each setting is of form `name = value`, where `name` may contain `[]` notation to indicate arrays and `value` may contain references to environment variables and a special `DIR` constant, containing the program folder. `value` may even be split on multiple lines if it is wrapped by double quote (`"`) characters.
+Each config file consists of global settings and sections with local settings. Each setting is of form `name = value`, where `name` may contain `[]` notation to indicate arrays and `value` may contain references to environment variables and a special `DIR` constant, containing the program folder. `value` may be split on multiple lines if it is wrapped with double quote (`"`) characters.
 
 Sections are started with `[section name]` line. Settings on lines following `[section name]` line only apply to `section name` section.
 
