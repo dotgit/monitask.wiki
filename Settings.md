@@ -53,7 +53,7 @@ This structure describes 4 periods, each represented by its name and a [`strtoti
 
 The first period is named `by day` and will hold information about the last 2 days of metrics. Which represents 172800 seconds.
 
-The period `by year` for the last 450 days represents 3888000 seconds of data.
+The period `by year` for the last 450 days represents 38880000 seconds of data.
 
 Each metric will be registered in every period. So each graph may be displayed for 4 different periods.
 
@@ -66,7 +66,7 @@ Example:
 bins = 100
 ```
 
-This value means that each graph will contain maximum 100 data points. For 2-days periods (172800 seconds) each bin will contain metrics for 1728 seconds. For 450-days periods (3888000 seconds) every bin stores metrics for 38880 seconds. New bins are created when a bin's time frame is over. At this moment, if total number of graph bins outnumbers `bins` values, the older bins are dropped.
+This value means that each graph will contain maximum 100 data points. For 2-days periods (172800 seconds) each bin will contain metrics for 1728 seconds. For 450-days periods (38880000 seconds) every bin stores metrics for 388800 seconds. New bins are created when a bin's time frame is over. At this moment, if total number of graph bins outnumbers `bins` values, the older bins are dropped.
 
 #### `start_time` directive
 
