@@ -15,7 +15,7 @@ There is a possibility to include other config files from another config file. T
 
 Config file, specified on command line call to `run-monitask.php` command (or default config if not specified) is considered a main configuration file. It provides overall information on what periods are defined and what type of support is used for storing and exporting data.
 
-Files included from other config files are considered block configuration files. They provide information about a particular block of metrics (one block per file).
+Files included from other config files are considered block configuration files. They provide information about a particular block of metrics (one block per file). Each block may contain several graphs and each graph displays one or more metrics.
 
 Main settings `datastore` and `export` may only appear in Main configuration file, not block files.
 
@@ -31,6 +31,12 @@ May be provided as a second argument to `run-monitask.php` script. Otherwise the
 
 ### `datastore` section
 
+This section describes datastore parameters. The `type` setting defines the type of datastore. `periods`, `bins` and `start_time` settings allow to maintain the store data structure. Other settings are dependent of datastore type.
+
+#### `type` directive
+
+Identifies the type of datastore. Currently only `csv` is implemented.
+
 #### `period` directive
 
 Describes number of periods, their labels and lengths. 
@@ -43,25 +49,36 @@ period['by month'] = "-45 days"
 period['by year'] = "-450 days"
 ```
 
-This structure describes 4 periods, each represented by its name and a [`strtotime()` pattern](http://php.net/datetime.formats.relative.php) that indicates a point in time relative to current time. The first period is named `by day` and will hold information about 2 days of metrics. Which in turn represents 172800 seconds.
+This structure describes 4 periods, each represented by its name and a [`strtotime()` pattern](http://php.net/datetime.formats.relative.php) that indicates a point in past, relative to current time.
 
-Each metric will be registered in every period. Each period will be devised on a number of bins. A bin represents a point on horizontal (time) axis.
+The first period is named `by day` and will hold information about 2 days of metrics. Which in turn represents 172800 seconds.
 
-#### `type` directive
+The last period of 450 days represents 3888000 seconds of data.
 
-#### `filename` directive
-
-#### `start_time` directive
+Each metric will be registered in every period.
 
 #### `bins` directive
 
-#### `ajax_method` directive
+A bin represents a point on horizontal (time) axis of a graph. Each bin has its unique time frame within the graph and contains metrics that were collected during that time. `bins` directive indicates how many data points will be present on horizontal axis of graphs.
+
+Example:
+```
+bins = 100
+```
+
+This value means that each graph will contain maximum 100 data points. For 2-days periods (172800 seconds) each bin will contain metrics for 1728 seconds. For 450-days periods (3888000 seconds) every bin stores metrics for 38880 seconds. New bins are created when a bin's time frame is over. At this moment, if total number of graph bins outnumbers `bins` values, the older bins are dropped.
+
+#### `start_time` directive
+
+#### `filename` directive
 
 ### `export` section
 
 #### `type` directive
 
 #### `export_dir` directive
+
+#### `ajax_method` directive
 
 ## Block configuration files
 
