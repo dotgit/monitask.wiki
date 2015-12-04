@@ -40,11 +40,6 @@ Global settings precede the first section of each config file. After the first s
 For example, consider the following .INI file:
 
 ```
-period['by day'] = "-2 days"
-period['by week'] = "-9 days"
-period['by month'] = "-45 days"
-period['by year'] = "-450 days"
-
 include[] = DIR"/ini/system.ini"
 include[] = DIR"/ini/network.ini"
 include[] = DIR"/ini/disk.ini"
@@ -54,13 +49,17 @@ include[] = DIR"/ini/mysql.ini"
 [datastore]
 type = csv
 filename = "/var/db/monitask.csv"
-ajax_method = "POST"
+period['by day'] = "-2 days"
+period['by week'] = "-9 days"
+period['by month'] = "-45 days"
+period['by year'] = "-450 days"
 start_time = "2015-11-18"
 bins = 100
 
 [export]
 type = gcharts
 export_dir = "/home/www/monitask"
+ajax_method = "POST"
 ```
 
 This config file declares 2 global settings, `period` and `include` arrays, a `datastore` section with `type`, `filename`, `ajax_method`, `start_time` and `bins` settings and an `export` section with `type` and `export_dir` settings.
