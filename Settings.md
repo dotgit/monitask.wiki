@@ -66,7 +66,7 @@ Example:
 bins = 100
 ```
 
-This value means that each graph will contain maximum 100 data points. For 2-days periods (172800 seconds) each bin will contain metrics for 1728 seconds. For 450-days periods (38880000 seconds) every bin stores metrics for 388800 seconds. New bins are created when a bin's time frame is over. At this moment, if total number of graph bins outnumbers `bins` values, the older bins are dropped.
+This value means that each graph will contain maximum 100 data points. For 2-days periods (172800 seconds) each bin will contain metrics for 1728 seconds. For 450-days periods (38880000 seconds) every bin stores metrics for 388800 seconds. New bins are created when a bin's time frame is over. At this moment, if total number of graph bins outnumbers `bins` value, the older bins will be dropped.
 
 #### `start_time` directive
 
