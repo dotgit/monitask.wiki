@@ -17,7 +17,7 @@ Config file, specified on command line call to `run-monitask.php` command (or de
 
 Files included from other config files are considered block configuration files. They provide information about a particular block of metrics (one block per file).
 
-Main settings `period`, `datastore` and `export` may only appear in Main configuration file, not block files.
+Main settings `datastore` and `export` may only appear in Main configuration file, not block files.
 
 By contrast, block settings may appear in main config file, but will only describe one block.
 
@@ -29,9 +29,23 @@ See also:
 
 May be provided as a second argument to `run-monitask.php` script. Otherwise the default value is `ini/monitask.ini`.
 
-### `period` global directive
-
 ### `datastore` section
+
+#### `period` directive
+
+Describes number of periods, their labels and lengths. 
+
+Example:
+```
+period['by day'] = "-2 days"
+period['by week'] = "-9 days"
+period['by month'] = "-45 days"
+period['by year'] = "-450 days"
+```
+
+This structure describes 4 periods, each represented by its name and a [`strtotime()` pattern](http://php.net/datetime.formats.relative.php) that indicates a point in time relative to current time. The first period is named `by day` and will hold information about 2 days of metrics. Which in turn represents 172800 seconds.
+
+Each metric will be registered in every period. Each period will be devised on a number of bins. A bin represents a point on horizontal (time) axis.
 
 #### `type` directive
 
