@@ -51,11 +51,11 @@ period['by year'] = "-450 days"
 
 This structure describes 4 periods, each represented by its name and a [`strtotime()` pattern](http://php.net/datetime.formats.relative.php) that indicates a point in past, relative to current time.
 
-The first period is named `by day` and will hold information about 2 days of metrics. Which in turn represents 172800 seconds.
+The first period is named `by day` and will hold information about the last 2 days of metrics. Which represents 172800 seconds.
 
-The last period of 450 days represents 3888000 seconds of data.
+The fourth period of the last 450 days represents 3888000 seconds of data.
 
-Each metric will be registered in every period.
+Each metric will be registered in every period. So each graph may be displayed for 4 different periods.
 
 #### `bins` directive
 
