@@ -62,19 +62,9 @@ export_dir = "/home/www/monitask"
 ajax_method = "POST"
 ```
 
-This config file declares 2 global settings, `period` and `include` arrays, a `datastore` section with `type`, `filename`, `ajax_method`, `start_time` and `bins` settings and an `export` section with `type` and `export_dir` settings.
+This config file declares a global `include` array, a `datastore` section with `type`, `filename`, `period`, `start_time` and `bins` settings and an `export` section with `type`, `export_dir` and `ajax_method` settings.
 
-JSON representation of `period` section:
-```
-{
-  "by day":"-2 days",
-  "by week":"-9 days",
-  "by month":"-45 days",
-  "by year":"-450 days"
-}
-```
-
-JSON representation of `include` section:
+JSON representation of `include` global setting:
 ```
 [
   "/home/username/monitask/ini/system.ini",
@@ -86,6 +76,16 @@ JSON representation of `include` section:
 ```
 
 As you may see, `DIR` const was replaced automatically by Monitask program folder, which in this example was `/home/username/monitask`.
+
+JSON representation of `period` setting from `datastore` section:
+```
+{
+  "by day":"-2 days",
+  "by week":"-9 days",
+  "by month":"-45 days",
+  "by year":"-450 days"
+}
+```
 
 And here is another example, one of the included files, `mail.ini`:
 
@@ -124,8 +124,8 @@ Here are defined:
 
 The rules for processing the directives in config file are the as follows:
 
-- if main config file is not specified on command line, the default `ini/monitask.ini` file is processed as main;
-- `period` global setting and `datastore` and `export` sections are read from the main config file (one from the command line or default `monitask.ini` file). They may not appear in included files;
+- if main config file is not specified on command line, the default `ini/monitask.ini` file is processed;
+- `datastore` and `export` sections are read from the main config file (one from the command line or default `monitask.ini` file). They may not appear in included files;
 - `include` and `block` global setting, `commands` and other sections may appear in any config file;
 - `include` list is processed after all other settings are registered;
 - instructions from any included file may overwrite previously defined settings;
