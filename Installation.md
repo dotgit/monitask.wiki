@@ -19,7 +19,7 @@ $ php -m
 If the modules do not appear as installed extensions, install them (`php56-*` part below corresponds to php version currently installed on your server):
 
 ```
-$ sudo pkg install php56-mbstring
+$ sudo pkg install php56-json php56-mbstring
 ```
 
 ## Installation
