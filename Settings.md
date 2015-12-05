@@ -8,7 +8,9 @@ Sections are started with `[section name]` line. Settings on lines following `[s
 
 Global settings precede the first section of each config file. After the first section declaration there is no way to declare any global setting.
 
-There is a possibility to include other config files from another config file. There are two types of config files:
+There is a possibility for a config file to include other config files.
+
+There are two types of config files:
 
 - one main configuration file and
 - zero to many block configuration files.
