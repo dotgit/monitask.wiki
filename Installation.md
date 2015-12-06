@@ -1,5 +1,14 @@
 # Monitask installation
 
+## Shortcut
+
+Install from GitHub, create datastore file and put an HTML template into the web folder:
+
+```
+$ git clone https://github.com/dotgit/monitask.git
+$ sudo monitask/run-monitask.php --datastore
+$ sudo sh -c 'monitask/run-monitask.php --template > /home/www/monitask/index.html'
+```
 ## Requirements
 
 Monitask is written in PHP and may be run on any *NIX - like OS. Al the code below is provided for FreeBSD.
