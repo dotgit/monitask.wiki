@@ -19,6 +19,12 @@ start_time = "2015-11-18" ; <-- set to current date
 export_dir = "/home/www/monitask" ; <-- set to your web folder
 ```
 
+Then configure crontab to automate metrics collection and export:
+
+```
+*/5 * * * * root /PF/run-monitask.php --collect && /PF/run-monitask.php --export
+```
+
 ## Configuring with INI files
 
 Config files are used for the following purposes:
