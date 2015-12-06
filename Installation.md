@@ -1,6 +1,6 @@
 # Monitask installation
 
-## Shortcut
+## Shortcut version
 
 Install from GitHub, create datastore file and put an HTML template into the web folder:
 
