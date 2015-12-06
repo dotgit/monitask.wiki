@@ -76,6 +76,8 @@ New bins are created when a bin's time frame is over. At this moment, if total n
 
 #### `filename` directive
 
+Where the data is saved. Running Monitask with `--datastore` argument creates the datafile, `--collect` saves metrics to datafile, `--export` reads metrics and outputs it in a specified format.
+
 ### `export` section
 
 #### `type` directive
