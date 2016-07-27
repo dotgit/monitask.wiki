@@ -7,8 +7,8 @@ Install from GitHub, create datastore file and put an HTML template into the web
 ```
 $ git clone https://github.com/dotgit/monitask.git
 $ sudo mkdir /var/lib/monitask
-$ sudo monitask/run-monitask.php --datastore
 $ sudo mkdir /var/www/monitask
+$ sudo monitask/run-monitask.php --datastore
 $ sudo sh -c 'monitask/run-monitask.php --template > /home/www/monitask/index.html'
 ```
 ## Requirements
