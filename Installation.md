@@ -6,10 +6,11 @@ Install from GitHub, create datastore file and put an HTML template into the web
 
 ```
 $ git clone https://github.com/dotgit/monitask.git
+$ chmod +x monitask/run-monitask.php
 $ sudo mkdir /var/lib/monitask
 $ sudo mkdir /var/www/monitask
 $ sudo monitask/run-monitask.php --datastore
-$ sudo sh -c 'monitask/run-monitask.php --template > /home/www/monitask/index.html'
+$ sudo sh -c 'monitask/run-monitask.php --template > /var/www/monitask/index.html'
 ```
 ## Requirements
 
@@ -51,7 +52,7 @@ This command creates `monitask` directory, where the program and default config 
 
 Monitask is a flexible plugin-based architecture. Default datastore is of type CSV and stores data in a single `.csv` file. Check the `ini/monitask.ini` file section `[datastore]` and `filename` directive to find out the location of datastore file. See [Config files][] for detailed discussion about config files parsing rules.
 
-Default datastore file is `/var/db/monitask.csv`. To create the file run the following command:
+Default datastore file is `/var/lib/monitask/monitask.csv`. To create the file run the following command:
 
 ```
 $ sudo monitask/run-monitask.php --datastore
@@ -66,7 +67,7 @@ Check the `[export]` section of config file and `export_dir` directive. It conta
 Default export folder is `/home/www/monitask`. You may change the directive to point to existing folder or create a new export folder:
 
 ```
-$ sudo mkdir /home/www/monitask
+$ sudo mkdir /var/www/monitask
 ```
 
 If creating a new folder, be sure to modify your web server configuration accordingly.
@@ -74,13 +75,13 @@ If creating a new folder, be sure to modify your web server configuration accord
 The template HTML file will contain the list and placeholders for all graphs. This file will be served from your web folder. To generate it, run the following command:
 
 ```
-$ monitask/run-monitask.php --template > /home/www/monitask/index.html
+$ monitask/run-monitask.php --template > /var/www/monitask/index.html
 ```
 
 or, if the web folder is configured with specific permissions:
 
 ```
-$ sudo sh -c 'monitask/run-monitask.php --template > /home/www/monitask/index.html'
+$ sudo sh -c 'monitask/run-monitask.php --template > /var/www/monitask/index.html'
 ```
 
 [config files]: Configuration#configuring-with-ini-files
