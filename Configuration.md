@@ -140,7 +140,7 @@ See [Settings reference] for detailed description of each setting.
 
 See also:
 - [http://wikipedia.org/wiki/INI_file](http://wikipedia.org/wiki/INI_file)
-- [http://php.net/function.parse-ini-file.php](http://php.net/function.parse-ini-file.php)
+- [http://php.net/parse-ini-file](http://php.net/parse-ini-file)
 
 ## Programming crontab tasks
 
