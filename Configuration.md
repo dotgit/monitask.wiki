@@ -154,9 +154,13 @@ $ sudo /PF/run-monitask.php --export
 
 Replace the two appearances of `/PF/` by Monitask program folder.
 
-For the collection process to start every 5 minutes and be followed by metrics export, add the following line to your `/etc/crontab` file:
+For the collection process to start every 5 minutes and be followed by metrics export, create the following `/etc/cron.d/monitask` file:
 
 ```
+; Monitask metrics collection and export every 5 minutes
+
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+
 */5 * * * * root /PF/run-monitask.php --collect && /PF/run-monitask.php --export
 ```
 
