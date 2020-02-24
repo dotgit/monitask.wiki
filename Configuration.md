@@ -19,9 +19,10 @@ start_time = "2015-11-18" ; <-- set to current date
 export_dir = "/home/www/monitask" ; <-- set to your web folder
 ```
 
-Then configure crontab to automate metrics collection and export:
+Then configure crontab to automate metrics collection and export (include PATH environment since it may be restricted when crontab is run):
 
 ```
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 */5 * * * * root /PF/run-monitask.php --collect && /PF/run-monitask.php --export
 ```
 
