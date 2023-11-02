@@ -157,7 +157,7 @@ Replace the two appearances of `/PF/` by Monitask program folder.
 For the collection process to start every 5 minutes and be followed by metrics export, create the following `/etc/cron.d/monitask` file:
 
 ```
-; Monitask metrics collection and export every 5 minutes
+# Monitask metrics collection and export every 5 minutes
 
 PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 
