@@ -11,19 +11,19 @@ After installation consider modifying the following settings in your `monitask.i
 ```
 [datastore]
 ...
-start_time = "2015-11-18" ; <-- set to current date
+start_time = "2024-01-01" ; <-- set to current date
 ...
 
 [export]
 ...
-export_dir = "/home/www/monitask" ; <-- set to your web folder
+export_dir = "/var/www/monitask" ; <-- set to your web folder
 ```
 
 Then configure crontab to automate metrics collection and export (include PATH environment since it may be restricted when crontab is run):
 
 ```
 PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
-*/5 * * * * root /PF/run-monitask.php --collect && /PF/run-monitask.php --export
+* * * * * root /PF/run-monitask.php --collect && /PF/run-monitask.php --export
 ```
 
 ## Configuring with INI files
@@ -55,17 +55,18 @@ include[] = DIR"/ini/mysql.ini"
 
 [datastore]
 type = csv
-filename = "/var/db/monitask.csv"
+filename = "/var/lib/monitask/monitask.csv"
+period['by hour'] = "-2 hours"
 period['by day'] = "-2 days"
 period['by week'] = "-9 days"
 period['by month'] = "-45 days"
 period['by year'] = "-450 days"
 start_time = "2015-11-18"
-bins = 100
+bins = 120
 
 [export]
 type = gcharts
-export_dir = "/home/www/monitask"
+export_dir = "/var/www/monitask"
 ajax_method = "POST"
 ```
 
@@ -87,6 +88,7 @@ As you may see, `DIR` const was replaced automatically by Monitask program folde
 JSON representation of `period` setting from `datastore` section:
 ```
 {
+  "by hour":"-2 hours",
   "by day":"-2 days",
   "by week":"-9 days",
   "by month":"-45 days",
@@ -154,17 +156,17 @@ $ sudo /PF/run-monitask.php --export
 
 Replace the two appearances of `/PF/` by Monitask program folder.
 
-For the collection process to start every 5 minutes and be followed by metrics export, create the following `/etc/cron.d/monitask` file:
+For the collection process to start every minute and be followed by metrics export, create the following `/etc/cron.d/monitask` file:
 
 ```
-# Monitask metrics collection and export every 5 minutes
+# Monitask metrics collection and export every minute
 
 PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 
-*/5 * * * * root /PF/run-monitask.php --collect && /PF/run-monitask.php --export
+* * * * * root /PF/run-monitask.php --collect && /PF/run-monitask.php --export
 ```
 
-Replace the two appearances of `/PF/` by Monitask program folder. This way the collection and export processes will be launched on 5-minute interval under root user account. All errors during execution of cron scripts are sent to the corresponding mail account.
+Replace the two appearances of `/PF/` by Monitask program folder. This way the collection and export processes will be launched on 1-minute interval under root user account. All errors during execution of cron scripts are sent to the corresponding mail account.
 
 The export process will regenerate all the JSON files requested by template file with the new data.
 
