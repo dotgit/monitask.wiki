@@ -6,17 +6,18 @@ Install from GitHub, create datastore file and put an HTML template into the web
 
 ```shell
 git clone https://github.com/dotgit/monitask.git
-chmod +x monitask/run-monitask.php
 chmod +x monitask/configure-linux.sh
 ```
 
-> An experimental install script is provided under `monitask/configure-linux.sh`, which will try it's best in running the following instructions automatically.
+> An experimental install script is provided under `monitask/configure-linux.sh`, which will try it's best in pre-configuring your installation and running the following instructions automatically.
+> You will still have to add the crontab job and configure web access on your server.
 ```shell
 monitask/configure-linux.sh
 ```
 > If it fails, you can review the process manually starting at this point:
 
 ```shell
+chmod +x monitask/run-monitask.php
 sudo mkdir /var/lib/monitask
 sudo mkdir /var/www/monitask
 sudo monitask/run-monitask.php --datastore
