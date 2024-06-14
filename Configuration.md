@@ -8,15 +8,20 @@ All the configuration is done with two mechanisms:
 
 After installation consider modifying the following settings in your `monitask.ini` file:
 
-```
+```ini
 [datastore]
 ...
 start_time = "2024-01-01" ; <-- set to current date
 ...
+```
 
+...and `monitask-linux.ini` file:
+
+```ini
 [export]
 ...
 export_dir = "/var/www/monitask" ; <-- set to your web folder
+...
 ```
 
 Then configure crontab to automate metrics collection and export (include PATH environment since it may be restricted when crontab is run):
@@ -55,7 +60,6 @@ include[] = DIR"/ini/mysql.ini"
 
 [datastore]
 type = csv
-filename = "/var/lib/monitask/monitask.csv"
 period['by hour'] = "-2 hours"
 period['by day'] = "-2 days"
 period['by week'] = "-9 days"
@@ -66,7 +70,6 @@ bins = 120
 
 [export]
 type = gcharts
-export_dir = "/var/www/monitask"
 ajax_method = "POST"
 ```
 
@@ -134,10 +137,12 @@ Here are defined:
 The rules for processing the directives in config file are the as follows:
 
 - if main config file is not specified on command line, the default `ini/monitask.ini` file is processed;
-- `datastore` and `export` sections are read from the main config file (one from the command line or default `monitask.ini` file). They may not appear in included files;
+– it is overwritten by platform-specific file `monitask-linux.ini`, which values replace existing values in main config file;
+- `datastore` and `export` sections are read from the main config file. They may not appear in included files;
 - `include` and `block` global setting, `commands` and other sections may appear in any config file;
 - `include` list is processed after all other settings are registered;
 - instructions from any included file may overwrite previously defined settings;
+- for any included file may exist platform-specific overrides, which are loaded after the included file and replace / add values to it.
 
 See [Settings reference] for detailed description of each setting.
 
