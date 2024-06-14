@@ -57,11 +57,11 @@ We'll create program folder in our home directory by cloning the `monitask` repo
 git clone https://github.com/dotgit/monitask.git
 ```
 
-This command creates `monitask` directory, where the program and default config files are stored. When Monitask is called without specifying the location of its config file, it starts with the `ini/monitask.ini` file inside the program folder.
+This command creates `monitask` directory, where the program and default config files are stored. When Monitask is called without specifying the location of its config file, it starts with the `ini/monitask-linux.ini` file inside the program folder.
 
 ### Datafile location
 
-Monitask has a flexible plugin-based architecture. Default datastore is of type CSV and stores data in a single `.csv` file. Check the `ini/monitask.ini` file section `[datastore]` and `filename` directive to find out the location of datastore file. See [Config files][] for detailed discussion about config files parsing rules.
+Monitask has a flexible plugin-based architecture. Default datastore is of type CSV and stores data in a single `.csv` file. Check the `ini/monitask-linux.ini` file section `[datastore]` and `filename` directive to find out the location of datastore file. See [Config files][] for detailed discussion about config files parsing rules.
 
 Default datastore file location is `/var/lib/monitask/monitask.csv`.
 
@@ -101,6 +101,6 @@ or, if the web folder is configured with specific permissions:
 sudo sh -c 'monitask/run-monitask.php --template > /var/www/monitask/index.html'
 ```
 
-That's it, Monitask is installed, now to finish up you'll need to update some default presets in its `ini/monitask.ini` file and add it to your crontab file. Proceed to [Configuration](Configuration) section.
+That's it, Monitask is installed, now to finish up you'll need to update some default presets in its `ini/monitask-linux.ini` file and add it to your crontab file. Proceed to [Configuration](Configuration) section.
 
 [config files]: Configuration#configuring-with-ini-files
